@@ -16,9 +16,11 @@ export type MatchType = "BLITZ" | "CLASSIC" | "RAPID" | "BULLET";
 export interface MatchData {
   matchId: string;
   color: "WHITE" | "BLACK";
-  mode: MatchType;
-  opponentName: string;
-  initialFen: string;
+  gameType: MatchType;
+  player1Id: string;
+  player2Id: string;
+  fen: string;
+  status: "ONGOING" | "FINISHED" ;
 }
 
 export interface MatchContextType {
@@ -37,6 +39,7 @@ export function MatchProvider({ children }: { children: ReactNode }) {
   const [match, setMatchState] = useState<MatchData | null>(null);
 
   const setMatch = useCallback((data: MatchData) => {
+    
     setMatchState(data);
   }, []);
 
